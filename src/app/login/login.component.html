@@ -1,0 +1,35 @@
+<div class="login-container">
+    <div class="login-card">
+        <h2>Login</h2>
+        <p>Welcome back! Please login to your account.</p>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <div class="input-group">
+                <span class="input-icon">
+                    <img src="assets/new-post.png" alt="Email Icon" width="20">
+                </span>
+                <input type="email" formControlName="email" placeholder="Email">
+            </div>
+            <div *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched" class="error-text">
+                <span *ngIf="loginForm.get('email')?.errors?.['required']">Email is required.</span>
+                <span *ngIf="loginForm.get('email')?.errors?.['email']">Enter a valid email.</span>
+            </div>
+
+            <div class="input-group">
+                <span class="input-icon">
+                    <img src="assets/lock.png" alt="Password Icon" width="20">
+                </span>
+                <input type="password" formControlName="password" placeholder="Password">
+            </div>
+            <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" class="error-text">
+                Password is required.
+            </div>
+
+            <button type="submit" class="login-btn" [disabled]="loginForm.invalid">Login</button>
+        </form>
+
+        <p class="signup-text">
+            Don't have an account? <a routerLink="/register">Register</a>
+        </p>
+    </div>
+</div>

@@ -1,0 +1,79 @@
+.book-details-section {
+    padding: 80px 20px;
+    background-color: #fce4ec;
+    background: #fdfdfd;
+    min-height: 80vh;
+    margin-top: 60px;
+}
+
+.book-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    max-width: 1000px;
+    margin: auto;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.book-image img {
+    width: 300px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.book-info {
+    max-width: 500px;
+}
+
+.book-info h2 {
+    font-size: 32px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.book-info p {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.book-buttons {
+    margin-top: 25px;
+}
+
+.btn-primary {
+    background-color: #0072ff;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #0059cc;
+}
+
+.footer {
+    background: #1a1a1a;
+    color: white;
+    padding: 15px 0;
+    text-align: center;
+    margin-top: 40px;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .book-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}

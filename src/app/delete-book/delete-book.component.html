@@ -1,0 +1,22 @@
+<div class="page-wrapper">
+    <section class="delete-book-section">
+        <h1>Delete Book</h1>
+        <p class="sub-text">Enter the book information below to delete it from the library.</p>
+
+        <div class="form-container">
+            <form [formGroup]="deleteForm" (ngSubmit)="onSubmit()">
+
+                <div class="form-group">
+                    <label>ISBN</label>
+                    <input type="text" formControlName="isbn" placeholder="Enter book ISBN" required>
+                </div>
+
+                <button type="submit" class="delete-btn" [disabled]="!deleteForm.valid">Delete Book</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Booky — All Rights Reserved.</p>
+    </footer>
+</div>

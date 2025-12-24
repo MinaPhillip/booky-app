@@ -1,0 +1,60 @@
+<div class="register-container">
+    <div class="register-card">
+        <h2>Register</h2>
+        <p>Create your new account</p>
+
+        <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+            <div class="input-group">
+                <span class="input-icon">
+                    <img src="assets/user.png" alt="Name Icon" width="20">
+                </span>
+                <input type="text" formControlName="fullName" placeholder="Full Name">
+            </div>
+            <div *ngIf="registerForm.get('fullName')?.invalid && registerForm.get('fullName')?.touched"
+                class="error-text">
+                Full Name is required.
+            </div>
+
+            <div class="input-group">
+                <span class="input-icon">
+                    <img src="assets/new-post.png" alt="Email Icon" width="20">
+                </span>
+                <input type="email" formControlName="email" placeholder="Email">
+            </div>
+            <div *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched" class="error-text">
+                <span *ngIf="registerForm.get('email')?.errors?.['required']">Email is required.</span>
+                <span *ngIf="registerForm.get('email')?.errors?.['email']">Enter a valid email.</span>
+            </div>
+
+            <div class="input-group">
+                <span class="input-icon">
+                    <img src="assets/lock.png" alt="Password Icon" width="20">
+                </span>
+                <input type="password" formControlName="password" placeholder="Password">
+            </div>
+            <div *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched"
+                class="error-text">
+                <span *ngIf="registerForm.get('password')?.errors?.['required']">Password is required.</span>
+                <span *ngIf="registerForm.get('password')?.errors?.['minlength']">Password must be at least 6
+                    chars.</span>
+            </div>
+
+            <div class="input-group">
+                <span class="input-icon">
+                    <img src="assets/lock.png" alt="Password Icon" width="20">
+                </span>
+                <input type="password" formControlName="confirmPassword" placeholder="Confirm Password">
+            </div>
+            <div *ngIf="registerForm.errors?.['mismatch'] && registerForm.get('confirmPassword')?.touched"
+                class="error-text">
+                Passwords do not match.
+            </div>
+
+            <button type="submit" class="register-btn" [disabled]="registerForm.invalid">Register</button>
+        </form>
+
+        <p class="login-text">
+            Already have an account? <a routerLink="/login">Login</a>
+        </p>
+    </div>
+</div>
