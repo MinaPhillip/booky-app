@@ -1,0 +1,4 @@
+To see some pages that are only visible to application admin:
+
+Login as admin email: admin@booky.com
+Login as admin password: admin123

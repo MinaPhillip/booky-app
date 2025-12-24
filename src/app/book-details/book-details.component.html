@@ -1,0 +1,23 @@
+<section class="book-details-section" *ngIf="book">
+    <div class="book-container">
+        <div class="book-image">
+            <img [src]="book.image" [alt]="book.title">
+        </div>
+        <div class="book-info">
+            <h2>{{ book.title }}</h2>
+            <p class="author"><strong>Author:</strong> {{ book.author }}</p>
+            <p class="genre"><strong>Genre:</strong> {{ book.genre || 'Fiction' }}</p>
+            <p class="description"><strong>Summary:</strong><br>
+                {{ book.description }}
+            </p>
+        </div>
+    </div>
+</section>
+
+<section *ngIf="!book" style="text-align: center; padding: 50px;">
+    <h2>Book Not Found</h2>
+</section>
+
+<footer class="footer">
+    <p>&copy; 2025 Booky — All Rights Reserved.</p>
+</footer>

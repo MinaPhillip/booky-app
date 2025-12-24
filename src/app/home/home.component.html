@@ -1,0 +1,48 @@
+<section class="welcome">
+    <h1>Welcome to Booky</h1>
+    <p>Discover, explore, and read your favorite books.</p>
+
+    <div class="search-box">
+        <input type="text" placeholder="Search for books..." [(ngModel)]="searchTerm" (keyup.enter)="searchBook()">
+        <button (click)="searchBook()">Search</button>
+    </div>
+</section>
+
+<section class="services-section">
+    <h2>Our Services</h2>
+    <div class="services-grid">
+        <div class="service-card">
+            <img src="assets/clock.png" alt="24/7 Support">
+            <h3>24/7 Support</h3>
+            <p>Our team is available around the clock to help you find the books you need.</p>
+        </div>
+        <div class="service-card">
+            <img src="assets/new.png" alt="Updated Books">
+            <h3>Updated Books</h3>
+            <p>We constantly add the latest titles to our library for your reading pleasure.</p>
+        </div>
+        <div class="service-card">
+            <img src="assets/search.png" alt="Fast Search">
+            <h3>Fast Search</h3>
+            <p>Find your favorite books quickly with our advanced search and filtering system.</p>
+        </div>
+    </div>
+</section>
+
+<section class="books-section">
+    <h2>Featured Books</h2>
+
+    <div class="books-grid">
+        <div class="book-card" *ngFor="let book of books">
+            <img [src]="book.image" [alt]="book.title">
+            <h3>{{ book.title }}</h3>
+            <p>{{ book.author }}</p>
+            <a [routerLink]="['/book', book.id]" class="view-btn">View Details</a>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <p>© 2025 Booky — All Rights Reserved.</p>
+</footer>

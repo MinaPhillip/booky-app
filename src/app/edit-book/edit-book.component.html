@@ -1,0 +1,70 @@
+<section class="edit-book-section">
+    <h1>Edit Book</h1>
+    <p class="sub-text">Update the details of the selected book below.</p>
+
+    <div class="form-container">
+        <form [formGroup]="bookForm" (ngSubmit)="onSubmit()">
+            <div class="form-group">
+                <label>Book Title</label>
+                <input type="text" formControlName="title" placeholder="Enter book title">
+                <div *ngIf="bookForm.get('title')?.invalid && bookForm.get('title')?.touched" class="error-text">
+                    Title is required.
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Author</label>
+                <input type="text" formControlName="author" placeholder="Enter author's name">
+                <div *ngIf="bookForm.get('author')?.invalid && bookForm.get('author')?.touched" class="error-text">
+                    Author is required.
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>ISBN</label>
+                <input type="text" formControlName="isbn" placeholder="Enter book ISBN">
+                <div *ngIf="bookForm.get('isbn')?.invalid && bookForm.get('isbn')?.touched" class="error-text">
+                    ISBN is required.
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <select formControlName="genre">
+                    <option value="" disabled selected>Select a category</option>
+                    <option value="Novel">Novel</option>
+                    <option value="Science Fiction">Science Fiction</option>
+                    <option value="Fantasy">Fantasy</option>
+                    <option value="History">History</option>
+                    <option value="Programming">Programming</option>
+                    <option value="Adventure, Fiction">Adventure, Fiction</option>
+                    <option value="Literary Fiction">Literary Fiction</option>
+                    <option value="Classic Fiction">Classic Fiction</option>
+                </select>
+                <div *ngIf="bookForm.get('genre')?.invalid && bookForm.get('genre')?.touched" class="error-text">
+                    Category is required.
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Book Cover (Image URL)</label>
+                <input type="text" formControlName="image" placeholder="Paste book cover URL (Optional)">
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <textarea rows="4" formControlName="description" placeholder="Write a short description..."></textarea>
+                <div *ngIf="bookForm.get('description')?.invalid && bookForm.get('description')?.touched"
+                    class="error-text">
+                    Description is required.
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn" [disabled]="!bookForm.valid">Save Changes</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2025 Booky — All Rights Reserved.</p>
+</footer>
